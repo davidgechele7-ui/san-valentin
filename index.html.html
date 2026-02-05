@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín? ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+.envelope {
+  width: 280px;
+  height: 180px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.envelope p {
+  color: #ff4d6d;
+  font-size: 18px;
+}
+.card {
+  display: none;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  margin: 10px;
+}
+#answer {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #333;
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" onclick="openCard()">
+  <p>💌 Toca para abrir 💌</p>
+</div>
+
+<div class="card" id="card">
+  <h2>❤️ Para ti ❤️</h2>
+  <p>Desde que estás conmigo todo se siente más bonito.</p>
+  <p>Así que hoy quiero preguntarte algo importante…</p>
+  <h3>¿Quieres ser mi San Valentín? 🌹</h3>
+  <button onclick="reply(true)">Sí 💘</button>
+  <button onclick="reply(false)">Obvio 😏</button>
+  <div id="answer"></div>
+</div>
+
+<script>
+function openCard() {
+  document.querySelector('.envelope').style.display = 'none';
+  document.getElementById('card').style.display = 'block';
+}
+
+function reply(val) {
+  const a = document.getElementById('answer');
+  a.innerHTML = val 
+    ? "Sabía que dirías que sí ❤️ Prometo cuidarte y hacerte feliz." 
+    : "Jajaja sabía que ibas a decir eso 😍 Te adoro.";
+}
+</script>
+
+</body>
+</html>
